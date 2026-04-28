@@ -1,0 +1,643 @@
+/* GLOBAL */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.logo img {
+  height: 100px;
+  width: auto;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.navbar a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  position: relative; /* Penting sebagai patokan garis */
+  padding: 5px 0;
+  transition: color 0.3s ease;
+}
+
+/* Membuat garis bawah yang tidak terlihat di awal */
+.navbar a::after {
+  content: '';
+  position: absolute;
+  width: 0; /* Mulai dari lebar 0 */
+  height: 3px;
+  bottom: 0;
+  left: 0;
+  background-color: #5091e3; /* Warna biru sesuai tema */
+  transition: width 0.3s ease; /* Animasi melebar */
+  border-radius: 2px;
+}
+
+/* Efek saat di-hover: Garis melebar */
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* Warna teks saat di-hover */
+.navbar a:hover {
+  color: #5091e3;
+}
+
+/* Class 'active' agar garis tetap ada saat menu dipilih */
+.navbar a.active::after {
+  width: 100%;
+}
+
+.navbar a.active {
+  color: #5091e3;
+  font-weight: 700;
+}
+
+.order-btn {
+  background: #5091e3;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* HERO */
+/* --- HERO SECTION --- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Gunakan vh agar tinggi konsisten di layar besar */
+  min-height: 500px;
+  background-image: url('img/bg_hero.png'); 
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center; /* Teks tetap di tengah secara vertikal */
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(34, 82, 147, 0.5); /* Biru sedikit lebih pekat agar teks menonjol */
+  z-index: 1;
+}
+
+.hero-container {
+  display: flex;
+  justify-content: space-between; /* INI KUNCINYA: Teks kiri, Gambar kanan */
+  align-items: center; 
+  width: 100%;
+  max-width: 100% !important;
+  padding: 0 10%; /* Beri ruang napas di samping */
+  position: relative;
+  z-index: 2;
+  height: 100%; /* Pastikan kontainer setinggi section hero */
+}
+
+/* --- TEXT STYLE --- */
+.hero-content {
+  max-width: 550px;
+  color: white;
+  text-align: left;
+}
+
+.hero-content h1 {
+  font-size: 80px; /* Lebih besar agar gagah */
+  font-weight: 750; /* Extra Bold */
+  line-height: 1.1;
+  margin-bottom: 15px;
+  letter-spacing: -1px; /* Merapatkan huruf agar modern */
+}
+
+.highlight {
+  color: #eadc1b;
+  font-size: 100px;
+  display: block; /* Membuat "Posterify?" di baris baru jika perlu */
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+/* --- IMAGE STYLE (BIAR NEMPEL GARIS) --- */
+.hero-image-wrapper {
+  align-self: flex-end; /* INI KUNCINYA: Gambar turun nempel ke bawah */
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.hero-man {
+  height: 100%; /* Sesuaikan besar gambar orangnya */
+  width: auto;
+  display: block;
+  object-fit: contain;
+  /* Jika gambar aslinya ada jarak di bawah, gunakan margin-bottom negatif */
+  margin-bottom: -5px; 
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.btn {
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  font-size: 15px;
+}
+
+.btn-white {
+  background: white;
+  color: #225293;
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+}
+
+.hero-man {
+  height: 110%;
+}
+
+/* STATS */
+.stats {
+  width: 100%; /* Gunakan 100% agar tidak muncul scroll horizontal */
+  padding: 50px 0; /* Memberikan jarak atas dan bawah di dalam background biru */
+  
+  /* Samakan background dengan hero-overlay agar menyambung sempurna */
+  background: rgb(255, 255, 255);
+
+  margin-top: 0; 
+  
+  position: relative;
+  z-index: 2;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: center; /* Pakai center agar lebih rapi */
+  gap: 30px;
+  padding: 0 10%; /* Sesuaikan padding agar tidak terlalu sempit */
+  width: 100%;
+  margin-top: 40px;
+}
+
+.stat-card {
+  /* Pakai background sedikit transparan (glassmorphism) agar lebih modern */
+  background: #5091e3;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  color: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  flex: 1; /* Biar ukurannya sama rata */
+  max-width: 300px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-10px);
+  background: #001f3f;
+}
+
+.stat-card h2 {
+  font-size: 50px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-man {
+    display: none;
+  }
+
+  .stats-grid {
+    flex-direction: column;
+  }
+}
+
+/* --- PORTFOLIO SECTION --- */
+.portfolio {
+  padding: 80px 0;
+  margin-top: -40px;
+  background-color: #ffffff; /* Warna background abu-abu sangat muda */
+  text-align: center;
+}
+
+.portfolio-header {
+  margin-bottom: 50px;
+}
+
+.portfolio-header h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #333;
+}
+
+.portfolio-header h2 span {
+  color: #4A90E2; /* Warna biru sesuai logo */
+}
+
+.portfolio-header p {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 600px;
+  margin: 10px auto 0;
+}
+
+/* --- GRID LAYOUT --- */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 0 5%;
+}
+
+.portfolio-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  /* Efek Shadow Lembut seperti di gambar */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.portfolio-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Efek Hover: Sedikit naik saat kursor diarahkan */
+.portfolio-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr; /* Jadi satu kolom di HP */
+    padding: 0 10%;
+  }
+  
+  .portfolio-header h2 {
+    font-size: 2rem;
+  }
+}
+
+/* --- PRICING SECTION --- */
+.pricing {
+  padding: 100px 0;
+  background-color: #001f3f; /* Biru sangat tua sesuai gambar */
+  color: white;
+  text-align: center;
+}
+
+.pricing-header {
+  margin-bottom: 60px;
+}
+
+.pricing-header h2 {
+  font-size: 3rem;
+  font-weight: 800;
+}
+
+.pricing-header h2 span {
+  color: #5091e3;
+}
+
+.pricing-header p {
+  opacity: 0.8;
+  font-size: 1.1rem;
+}
+
+/* --- GRID & CARDS --- */
+.pricing-grid {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  padding: 0 5%;
+  flex-wrap: wrap;
+}
+
+.price-card {
+  background-color: #d9d9d9; /* Warna abu-abu kartu */
+  color: #333;
+  width: 320px;
+  border-radius: 20px;
+  overflow: visible; /* Penting supaya badge bisa keluar sedikit dari box */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.price-card {
+  /* Pastikan transisi halus untuk semua perubahan */
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.price-card:hover {
+  /* Efek Terangkat ke Atas */
+  transform: translateY(-15px) scale(1.02);
+  
+  /* Bayangan lebih tebal dan berwarna biru lembut agar estetik */
+  box-shadow: 0 20px 40px rgba(80, 145, 227, 0.3);
+  
+  /* warna background sedikit lebih cerah */
+  background-color: #e6e6e6; 
+}
+
+/* Efek khusus untuk kartu 'Standart' (Featured) saat di-hover */
+.price-card.featured:hover {
+  /* Sedikit lebih tinggi dari kartu lainnya */
+  transform: translateY(-20px) scale(1.05);
+  box-shadow: 0 25px 50px rgba(91, 164, 241, 0.4);
+}
+
+/* Animasi tambahan pada icon check saat card di-hover */
+.price-card:hover .check {
+  transform: scale(1.3);
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* Animasi miring pada badge popular saat kartu di-hover */
+.price-card.featured:hover .badge {
+  animation: shakeBadge 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes shakeBadge {
+  from { transform: rotate(15deg); }
+  to { transform: rotate(20deg); }
+}
+
+/* Header Biru di atas Kartu */
+.price-header {
+  background-color: #2b68bc;
+  color: white;
+  padding: 15px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-radius: 20px 20px 0 0;
+}
+
+.price-body {
+  padding: 40px 30px;
+  text-align: left;
+}
+
+.price-body h3 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.price-body h3 span {
+  font-size: 1rem;
+  color: #888;
+  font-weight: normal;
+}
+
+/* List Fitur */
+.price-body ul {
+  list-style: none;
+  padding: 0;
+}
+
+.price-body li {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.check {
+  color: #2b68bc;
+  font-weight: bold;
+  margin-right: 15px;
+}
+
+/* --- BADGE POPULAR --- */
+.badge {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  background-color: #5ba4f1;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transform: rotate(15deg); /* Membuat badge miring */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+/* Responsif: Kartu akan turun ke bawah di layar kecil */
+@media (max-width: 768px) {
+  .pricing-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .badge {
+    right: 10px; /* Sesuaikan posisi badge di mobile */
+  }
+}
+
+/* --- CONTACT SECTION --- */
+.contact {
+  padding: 100px 0;
+  background-color: #fcfcfc;
+}
+
+.contact-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+  padding: 0 10%;
+}
+
+.contact-info {
+  flex: 1;
+  text-align: left;
+}
+
+.contact-info h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.contact-info h2 span {
+  color: #5091e3;
+}
+
+.info-items {
+  margin-top: 40px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.info-item .icon {
+  font-size: 1.5rem;
+  background: #ebf3ff;
+  padding: 15px;
+  border-radius: 50%;
+}
+
+/* --- FORM CARD --- */
+.contact-form-card {
+  flex: 1;
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(1, 47, 100, 0.317); /* Shadow sangat halus */
+}
+
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.input-group input, 
+.input-group textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #f9f9f9;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+  color: #333;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+  border-color: #5091e3;
+  background: white;
+  box-shadow: 0 0 10px rgba(80, 146, 227, 0.301);
+}
+
+.input-group textarea {
+  height: 120px;
+  resize: none;
+}
+
+.send-btn {
+  width: 100%;
+  padding: 18px;
+  background: #5091e3;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.send-btn:hover {
+  background: #2b68bc;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(80, 145, 227, 0.2);
+}
+
+/* Mobile */
+@media (max-width: 992px) {
+  .contact-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+  .contact-info {
+    text-align: center;
+  }
+  .info-item {
+    justify-content: center;
+  }
+}
