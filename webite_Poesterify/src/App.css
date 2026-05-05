@@ -96,14 +96,22 @@ body {
 }
 
 .order-btn {
-  background: #5091e3;
+  display: inline-block; /* Agar padding dan margin berfungsi normal */
+  text-decoration: none; /* Menghilangkan garis bawah link */
+  background-color: #5091e3; /* Warna biru Posterify */
   color: white;
-  border: none;
-  padding: 15px 25px;
-  border-radius: 8px;
-  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 15px; /* Membuat tombol lonjong/rounded */
+  font-weight: 700;
+  transition: all 0.3s ease;
   cursor: pointer;
-  font-size: 15px;
+  border: none;
+}
+
+.order-btn:hover {
+  background-color: #225293; /* Warna lebih gelap saat di-hover */
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(80, 145, 227, 0.4);
 }
 
 /* HERO */
@@ -201,6 +209,16 @@ body {
   font-size: 15px;
 }
 
+.btn {
+  display: inline-block; 
+  text-decoration: none; 
+  padding: 12px 25px;    
+  border-radius: 8px;    
+  transition: 0.3s;
+  cursor: pointer;
+  font-weight: 600;
+}
+
 .btn-white {
   background: white;
   color: #225293;
@@ -210,6 +228,12 @@ body {
   background: transparent;
   color: white;
   border: 1px solid white;
+}
+
+.btn-white:hover {
+  color: white;
+  background: #051d3e;
+  transform: translateY(-3px);
 }
 
 .hero-man {
@@ -284,73 +308,107 @@ body {
 
 /* --- PORTFOLIO SECTION --- */
 .portfolio {
-  padding: 80px 0;
-  margin-top: -40px;
-  background-color: #ffffff; /* Warna background abu-abu sangat muda */
+  padding: 50px 0; /* Tambah padding atas agar header punya ruang */
+  background-color: #ffffff;
   text-align: center;
 }
 
 .portfolio-header {
-  margin-bottom: 50px;
+  text-align: center;
+  margin-bottom: 60px; /* Jarak ke gambar di bawahnya */
+  padding-top: 40px;   /* Ruang agar tidak mepet ke section atasnya */
 }
 
 .portfolio-header h2 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #333;
+  font-size: 2.8rem;    /* Ukuran besar seperti "Get In Touch" */
+  font-weight: 800;     /* Tebal (Extra Bold) */
+  color: #333333;       /* Warna abu gelap/hitam untuk kata pertama */
+  margin-bottom: 15px;
 }
 
+/* Warna biru untuk kata "Portofolio" */
 .portfolio-header h2 span {
-  color: #4A90E2; /* Warna biru sesuai logo */
+  color: #5091e3;       /* Warna biru yang sama dengan project Posterify kamu */
 }
 
 .portfolio-header p {
   font-size: 1.1rem;
-  color: #666;
+  color: #7f8c8d;       /* Warna abu-abu sedang agar terbaca jelas */
   max-width: 600px;
-  margin: 10px auto 0;
+  margin: 0 auto;       /* Mengetengahkan teks deskripsi */
+  line-height: 1.6;
 }
 
-/* --- GRID LAYOUT --- */
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
   padding: 0 5%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .portfolio-card {
-  background: white;
-  border-radius: 10px;
+  position: relative;
+  background: transparent;
+  border-radius: 15px;
   overflow: hidden;
-  transition: transform 0.3s ease;
-  /* Efek Shadow Lembut seperti di gambar */
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  
+  /* MENGHAPUS height tetap, ganti dengan aspect-ratio agar foto tidak terpotong */
+  aspect-ratio: 3 / 4; 
 }
 
 .portfolio-card img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover; /* Foto tetap memenuhi kotak tanpa gepeng */
   display: block;
-  object-fit: cover;
+  transition: transform 0.6s ease;
 }
 
-/* Efek Hover: Sedikit naik saat kursor diarahkan */
+/* Overlay Deskripsi */
+.portfolio-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%; /* Full menutupi kartu saat hover */
+  background: rgba(1, 25, 48, 0.537); /* Gelap transparan merata */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+
+  /* Animasi: Mulai dari transparan (invisible) */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* --- STATE HOVER --- */
+
 .portfolio-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .portfolio-grid {
-    grid-template-columns: 1fr; /* Jadi satu kolom di HP */
-    padding: 0 10%;
-  }
-  
-  .portfolio-header h2 {
-    font-size: 2rem;
-  }
+.portfolio-card:hover .portfolio-overlay {
+  opacity: 1; /* Muncul perlahan saat mouse di atas gambar */
+}
+
+.portfolio-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Responsif */
+@media (max-width: 992px) {
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .portfolio-grid { grid-template-columns: 1fr; }
 }
 
 /* --- PRICING SECTION --- */
@@ -639,5 +697,171 @@ body {
   }
   .info-item {
     justify-content: center;
+  }
+}
+
+/* --- NEW PREMIUM FOOTER --- */
+.footer {
+  background: #021837; /* Navy lebih pekat & mewah */
+  color: #ffffff;
+  padding: 100px 0 40px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr; /* Layout lebih lega */
+  gap: 60px;
+  padding: 0 5%;
+}
+
+/* Brand Style */
+.footer-logo-text {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.footer-logo-text span {
+  color: #5091e3; /* Warna aksen biru muda */
+}
+
+.footer-brand p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #a0aec0; /* Abu-abu terang agar mata nyaman */
+  margin-bottom: 30px;
+}
+
+/* Social Icons */
+.social-links {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-links a:hover {
+  background: #5091e3;
+  transform: translateY(-10px);
+  border-color: #5091e3;
+  box-shadow: 0 10px 20px rgba(80, 145, 227, 0.3);
+}
+
+/* Links Group */
+.footer-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.footer-links h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #5091e3;
+}
+
+.footer-links ul {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 15px;
+}
+
+.footer-links a {
+  color: #a0aec0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+/* Newsletter Custom Box */
+.footer-newsletter h4 {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  color: #5091e3;
+}
+
+.subscribe-box {
+  display: flex;
+  background: rgb(255, 255, 255);
+  padding: 5px;
+  margin-top: 25px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.subscribe-box input {
+  background: transparent;
+  border: none;
+  padding: 12px 15px;
+  color: white;
+  width: 100%;
+  outline: none;
+}
+
+.subscribe-box button {
+  background: #5091e3;
+  color: white;
+  border: none;
+  width: 50px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.subscribe-box button:hover {
+  background: #2b68bc;
+}
+
+/* Bottom Copyright */
+.footer-bottom {
+  text-align: center;
+  margin-top: 80px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.85rem;
+  color: #718096;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    text-align: center;
+  }
+  .footer-group {
+    justify-content: center;
+  }
+  .social-links {
+    justify-content: center;
+  }
+  .subscribe-box {
+    max-width: 400px;
+    margin: 0 auto;
   }
 }

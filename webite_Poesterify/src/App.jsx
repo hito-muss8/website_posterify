@@ -11,7 +11,9 @@ function App() {
       {/* NAVBAR */}
       <header className="header">
         <div className="logo">
-          <img src="img/logo.png" alt="Posterify" />
+          <a href="#home">
+            <img src="img/logo.png" alt="Posterify" />
+          </a>
         </div>
 
         <nav className="navbar">
@@ -41,7 +43,7 @@ function App() {
           >Contact</a>
         </nav>
 
-        <button className="order-btn">Order Now</button>
+        <a href="#contact" className="order-btn">Order Now</a>
       </header>
 
       {/* HERO SECTION */}
@@ -57,7 +59,10 @@ function App() {
             <p>Check out some of our recent poster designs</p>
 
             <div className="hero-buttons">
-              <button className="btn btn-white">View Portofolio</button>
+              {/* Ganti button menjadi tag 'a' dan tambahkan href ke ID portofolio */}
+              <a href="#portofolio" className="btn btn-white">View Portofolio</a>
+              
+              {/* Jika Get Started ingin diarahkan ke Contact, ganti juga ke #contact */}
               <button className="btn btn-outline">Get Started</button>
             </div>
           </div>
@@ -97,14 +102,32 @@ function App() {
           </div>
 
           <div className="portfolio-grid">
+            {/* --- KARTU 1 --- */}
             <div className="portfolio-card">
               <img src="/img/poster lingkungan.png" alt="Poster Lingkungan" />
+              {/* Tambahkan div overlay ini di bawah img */}
+              <div className="portfolio-overlay">
+                <h3>Poster Lingkungan</h3>
+                <p>Kampanye kreatif untuk menjaga kelestarian alam dan penghijauan.</p>
+              </div>
             </div>
+
+            {/* --- KARTU 2 --- */}
             <div className="portfolio-card">
               <img src="/img/poster literasi.png" alt="Poster Literasi" />
+              <div className="portfolio-overlay">
+                <h3>Poster Literasi</h3>
+                <p>Mengajak pelajar dan generasi muda untuk lebih mencintai dunia membaca.</p>
+              </div>
             </div>
+
+            {/* --- KARTU 3 --- */}
             <div className="portfolio-card">
               <img src="/img/Poster tugas.png" alt="Poster Tugas" />
+              <div className="portfolio-overlay">
+                <h3>Poster Religi</h3>
+                <p>Poster berisi pesan kebaikan untuk membentuk pribadi yang beriman.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -170,14 +193,14 @@ function App() {
               
               <div className="info-items">
                 <div className="info-item">
-                  <div className="icon">📧</div>
+                  <div className="icon"><i className="fa-solid fa-envelope" style={{ color: '#5091e3' }}></i></div>
                   <div>
                     <h4>Email Us</h4>
                     <p>support@posterify.com</p>
                   </div>
                 </div>
                 <div className="info-item">
-                  <div className="icon">📸</div>
+                  <div className="icon"><i className="fa-brands fa-instagram" style={{ color: '#5091e3' }}></i></div>
                   <div>
                     <h4>Instagram</h4>
                     <p>@posterify.id</p>
@@ -207,6 +230,58 @@ function App() {
           </div>
         </div>
       </section>
+
+      <footer className="footer">
+        <div className="footer-container">
+          {/* BRAND COLUMN */}
+          <div className="footer-brand">
+            <h2 className="footer-logo-text">POSTER<span>IFY.</span></h2>
+            <p>Elevating your brand through professional and creative poster design. We turn your vision into visual masterpieces.</p>
+            <div className="social-links">
+              <a href="#"><i className="fa-brands fa-instagram"></i></a>
+              <a href="#"><i className="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i className="fa-brands fa-x-twitter"></i></a>
+              <a href="#"><i className="fa-brands fa-whatsapp"></i></a>
+            </div>
+          </div>
+
+          {/* LINKS COLUMNS */}
+          <div className="footer-group">
+            <div className="footer-links">
+              <h4>Navigation</h4>
+              <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portofolio">Portfolio</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+
+            <div className="footer-links">
+              <h4>Contact Us</h4>
+              <ul>
+                <li><a href="mailto:support@posterify.com">support@posterify.com</a></li>
+                <li><a href="#">@posterify.id</a></li>
+                <li><a href="#">Special Region of Yogyakarta, Indonesia</a></li>
+              </ul>
+            </div>
+          </div>
+
+          {/* NEWSLETTER */}
+          <div className="footer-newsletter">
+            <h4>Stay Updated</h4>
+            <p>Subscribe to get our latest design trends.</p>
+            <div className="subscribe-box">
+              <input type="email" placeholder="Email Address" />
+              <button><i className="fa-solid fa-envelope"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <p>&copy; 2026 Posterify Studio. All Rights Reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }
